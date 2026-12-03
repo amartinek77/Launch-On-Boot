@@ -1,59 +1,29 @@
-# Launch-On-Boot — FAQ / Частые вопросы
+# Launch-On-Boot — FAQ
 
-[Русский README](README.md) · [English README](README.en.md) · [GitHub Releases](https://github.com/d-p4d-67/Launch-On-Boot/releases/latest)
+[Česky](README.cs.md) · [English README](README.md) · [FAQ česky](FAQ.cs.md) · [FAQ по-русски](FAQ.ru.md)
 
-## По-русски
+## How do I set an app to launch automatically after Android TV starts or reboots?
 
-### Как настроить автозапуск приложения на Android TV после включения или перезагрузки?
+Install Launch-On-Boot, enable auto-start, choose an installed app, tap **Test**, and restart the device. Behavior depends on the firmware and on Android TV background-launch restrictions.
 
-Скачайте APK с [GitHub Releases](https://github.com/d-p4d-67/Launch-On-Boot/releases/latest), установите Launch-On-Boot, включите автозапуск, выберите установленное приложение, нажмите «Проверить» и перезагрузите устройство. Работа зависит от прошивки и ограничений Android TV.
+On Android 14 / Google TV, also grant the “Display over other apps” permission (`SYSTEM_ALERT_WINDOW`). Many TV devices have no settings screen for this; it can be granted with ADB `appops`.
 
-### Как запустить приложение автоматически после выхода Android TV из режима сна?
+## How do I launch an app automatically when Android TV wakes from sleep?
 
-В Launch-On-Boot предусмотрена настройка запуска при пробуждении. Включите её и проверьте на своём устройстве. Некоторые устройства ограничивают такую функцию.
+Launch-On-Boot has a setting for launch on wake. Turn it on and try it on your device. Some firmware limits or blocks this.
 
-### Можно ли автоматически открыть IPTV-плеер или приложение «Телеканалы»?
+## Can I automatically open an IPTV player or the Live Channels / TV app?
 
-Если приложение установлено и доступно в списке выбора, его можно выбрать для запуска. В Launch-On-Boot также предусмотрен вариант для «Телеканалов» / Live Channels. Успех запуска зависит от самого приложения и устройства.
+If the app is installed and appears in the picker, you can select it. Launch-On-Boot also has an option for Live Channels / the TV app. Whether it actually starts depends on that app and on the device.
 
-### Работает ли форк на Google TV?
+## Does this fork work on Google TV?
 
-Форк ориентирован на Android TV. На отдельных устройствах Google TV он может работать, но общая совместимость не подтверждена; протестируйте на конкретной модели.
+The project targets Android TV. It may work on some Google TV devices, but compatibility is not guaranteed. Test it on your model. On Android 14, `SYSTEM_ALERT_WINDOW` (via ADB `appops` if needed) is important.
 
-### Почему автозапуск не работает?
+## Why is auto-start not working?
 
-Проверьте, включён ли автозапуск, выбрано ли приложение и срабатывает ли кнопка «Проверить». После этого проверьте ограничения фонового запуска и энергосбережения конкретной прошивки. Некоторые устройства блокируют автозапуск после перезагрузки или пробуждения.
+Check that auto-start is enabled, that an app is selected, and that the **Test** button works. Then check background-launch and battery restrictions on the firmware. Some devices block auto-start after reboot or wake. On Android 14, confirm that `SYSTEM_ALERT_WINDOW` is granted.
 
-### Чем этот форк отличается от оригинального Launch-On-Boot?
+## How does this fork differ from the original Launch-On-Boot?
 
-Релиз `v1.4.0-ru.2` добавляет русский перевод и убирает онбординг. История форка: [d-p4d-67](https://github.com/d-p4d-67/Launch-On-Boot) ← [jeff2900](https://github.com/jeff2900/Launch-On-Boot) ← [ITVlab](https://github.com/ITVlab/Launch-On-Boot).
-
-## English
-
-### How can I automatically launch an app when Android TV boots or restarts?
-
-Install the APK from [GitHub Releases](https://github.com/d-p4d-67/Launch-On-Boot/releases/latest). Open Launch-On-Boot, enable launch on boot, choose an installed app, run the test option, and restart the TV to verify. Device firmware may restrict this feature.
-
-### Can Android TV open an app automatically after waking from sleep?
-
-Launch-On-Boot provides an option to launch on wake. Turn it on and test it. Some devices restrict background app launches after sleep.
-
-### Can it auto-start an IPTV app or Live Channels?
-
-If the app is installed and selectable, you can configure it as the startup app. A Live Channels option is also provided. Actual launch behavior depends on the target app and TV firmware.
-
-### Is this an Android TV or Google TV auto-start APK?
-
-The project targets Android TV. Compatibility with particular Google TV devices is possible but not universally confirmed. Test on your own model.
-
-### Why doesn't Android TV launch my selected app on startup?
-
-Make sure the launch setting is enabled, the target app is correctly selected, and the app passes the built-in test. Check manufacturer-specific background execution and power management restrictions; some firmware prevents automatic launches.
-
-### What is different in this fork?
-
-The `v1.4.0-ru.2` release provides Russian localization and removes onboarding. It is a fork of [jeff2900/Launch-On-Boot](https://github.com/jeff2900/Launch-On-Boot), based on [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot).
-
-### Is the APK verified?
-
-The release `v1.4.0-ru.2` has SHA-256 `875898602479b9b537e7dd37588387b415fd6f58e0b23f7a996648fdc163fb81`; see the [VirusTotal report](https://www.virustotal.com/gui/file/875898602479b9b537e7dd37588387b415fd6f58e0b23f7a996648fdc163fb81). Always verify the downloaded file's checksum.
+This fork adds English (default) and Czech UI translations, keeps the Russian resources, and includes Android 14 / Google TV fixes (persistent foreground service, exported flags, more reliable launches after boot and wake). Origin: [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot) -> [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/Launch-On-Boot) -> [amartinek77/Launch-On-Boot](https://github.com/amartinek77/Launch-On-Boot).

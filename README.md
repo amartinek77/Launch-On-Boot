@@ -1,62 +1,65 @@
-# Launch-On-Boot — autostart aplikací na Android TV
+# Launch-On-Boot — Android TV app auto-start
 
-[Česky](#česky) · [English](README.en.md) · [Русский](#русский) · [FAQ](FAQ.md)
+[Česky](README.cs.md) · [English](#) · [Русский FAQ](FAQ.ru.md) · [FAQ](FAQ.md)
 
-**Launch-On-Boot** je bezplatná utilita pro Android TV, která po zapnutí nebo restartu zařízení automaticky spustí vybranou nainstalovanou aplikaci. Hodí se pro TV boxy, mediální přehrávače, informační obrazovky nebo režim kiosku, kdy má naskočit aplikace místo plochy.
+**Launch-On-Boot** is a free Android TV utility that can automatically open a selected installed application when the device boots. It is useful for TV boxes, media players, kiosk-style installations, and digital signage, where you want an app to open after startup instead of choosing it from the home screen.
 
-## Origin / původ forku
+![Launch on Boot](promo/banner2.png)
+
+## Origin
 
 ITVlab/Launch-On-Boot -> d-p4d-67/Launch-On-Boot -> amartinek77/Launch-On-Boot (this fork)
 
-Tento repozitář je fork [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/Launch-On-Boot) (ruská varianta, licence MIT, `targetSdk 34`), který vychází z [jeff2900/Launch-On-Boot](https://github.com/jeff2900/Launch-On-Boot) a původního [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot). Soubor [LICENSE](LICENSE) (MIT) je zachován. Poděkování patří autorům původních verzí.
+This repository is a fork of [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/Launch-On-Boot) (the Russian-language variant, MIT, `targetSdk 34`), which itself is a fork of [jeff2900/Launch-On-Boot](https://github.com/jeff2900/Launch-On-Boot), based on the original [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot). The [MIT license](LICENSE) is unchanged. Credit belongs to the upstream contributors.
 
-## Česky
+## Changes in this fork
 
-### Změny v tomto forku
+- Default UI language is English (`res/values/strings.xml`). Russian is kept in `res/values-ru/`. A Czech translation was added in `res/values-cs/`.
+- Documentation is in English ([README.md](README.md)) and Czech ([README.cs.md](README.cs.md)), including Czech versions of the promo images in `screenshots/`.
+- Adjustments for Android 14 / Google TV (API 34), including a persistent special-use foreground service (the upstream `shortService` type is limited to about three minutes), correct exported flags, dynamic registration of wake/screensaver broadcasts, and more reliable background activity launches when `SYSTEM_ALERT_WINDOW` is granted.
+- Hardcoded layout labels were moved into string resources.
+- No GitHub Release is published from this fork yet.
 
-- Výchozí jazyk rozhraní je angličtina (`res/values/strings.xml`). Ruština zůstává v `res/values-ru/`. Přibyl český překlad v `res/values-cs/`.
-- Úpravy pro Android 14 / Google TV (API 34): trvalá popřední služba typu `specialUse` (upstream typ `shortService` končí asi po třech minutách), správné příznaky `exported`, dynamická registrace broadcastů pro probuzení a spořič, spolehlivější spuštění cílové aplikace na pozadí po udělení `SYSTEM_ALERT_WINDOW`.
-- Pevně zadané popisky v layoutech jsou přesunuté do řetězců.
-- Release na GitHubu z tohoto forku zatím nevychází.
+**Compatibility note:** Automatic background launching depends on device firmware, Android version, vendor policies, and power management. On Google TV / Android 14, grant “Display over other apps” (`SYSTEM_ALERT_WINDOW`) — for example with ADB `appops` — or the target app may not start from the background.
 
-> Chování autostartu závisí na verzi Android TV, firmwaru a omezeních spouštění z pozadí. Na Google TV / Android 14 je potřeba oprávnění „Zobrazit přes jiné aplikace“ (`SYSTEM_ALERT_WINDOW`) — typicky přes ADB `appops`.
+## Features
 
-### Možnosti
+- Automatically launch a selected app after Android TV boot or restart.
+- Optional launch when the device wakes from sleep, subject to device restrictions.
+- Select TV/Leanback-compatible apps.
+- Support for launching the Live Channels / TV app.
+- Test the selected app from the interface.
+- English, Czech, and Russian UI.
 
-- Autostart vybrané aplikace po startu Android TV.
-- Volitelný start po probuzení zařízení (pokud to firmware dovolí).
-- Výběr aplikací s televizním rozhraním Leanback.
-- Spuštění aplikace „Živé kanály“ / Live Channels.
-- Tlačítko pro vyzkoušení vybrané aplikace.
-- Rozhraní v angličtině, češtině a ruštině.
+## How to automatically launch an app when Android TV starts
 
-### Instalace a nastavení
+1. Install the APK on your TV device. Sideloading may require allowing installations from the selected source.
+2. Open **Launch on Boot**.
+3. Grant the “Display over other apps” permission if the device offers that screen (otherwise grant it over ADB, for example `appops`).
+4. Enable automatic launch.
+5. Select the app you want to launch on boot.
+6. Optionally enable launch after wake-up.
+7. Use the test button, then restart your device to verify behavior.
 
-1. Nainstalujte APK na televizní zařízení. Při ruční instalaci může zařízení chtít povolení instalace z daného zdroje.
-2. Otevřete **Spustit po startu** (Launch on Boot).
-3. Povolte oprávnění „Zobrazit přes jiné aplikace“, pokud zařízení tu obrazovku nabízí (jinak ho udělte přes ADB).
-4. Zapněte autostart a vyberte aplikaci.
-5. Volitelně zapněte spouštění po probuzení.
-6. Stiskněte **Vyzkoušet**, poté zařízení restartujte a ověřte chování.
+Build parameters: `minSdk 21`, `targetSdk 34`, version `1.4.1`. These SDK values do not imply that all Android phones, TV boxes, or Google TV devices are supported.
 
-Parametry sestavení: `minSdk 21`, `targetSdk 34`, verze `1.4.1`.
+## Screenshots
 
-### Časté otázky
+![Main screen](promo/LaunchOnBoot-1.png)
 
-Další odpovědi anglicky a rusky jsou v [FAQ.md](FAQ.md).
+![App picker](promo/LaunchOnBoot-2.png)
 
----
+Czech-language screenshots are in the [Czech README](README.cs.md).
 
-## Русский
+## FAQ and troubleshooting
 
-**Launch-On-Boot** — бесплатная утилита для Android TV, которая автоматически запускает выбранное установленное приложение после включения или перезагрузки устройства.
+See [FAQ.md](FAQ.md) (English), [FAQ.cs.md](FAQ.cs.md) (Czech), and [FAQ.ru.md](FAQ.ru.md) (Russian), including:
 
-Исходный русскоязычный форк: [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/Launch-On-Boot). В этой версии сохранён русский перевод интерфейса (`res/values-ru/`), добавлены английский (по умолчанию) и чешский, а также правки для Android 14 / Google TV. Релиз на GitHub из этого форка пока не публикуется.
+- How to start an app automatically after Android TV reboot
+- Starting an app when Android TV wakes up
+- Whether the app works on Google TV
+- Why auto-start might fail on some devices
 
-Поведение автозапуска зависит от версии Android TV, прошивки и ограничений фонового запуска. На Android 14 необходимо разрешение `SYSTEM_ALERT_WINDOW` (его можно выдать через ADB `appops`).
+## License and credits
 
-Больше ответов — в [FAQ.md](FAQ.md).
-
-## License
-
-[MIT](LICENSE). См. раздел Origin выше.
+[MIT license](LICENSE). See the Origin section above.
