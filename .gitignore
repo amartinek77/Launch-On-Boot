@@ -39,3 +39,8 @@ captures/
 # Keystore files
 *.jks
 .idea/
+
+# Signing credentials — never commit these
+keystore.properties
+*.keystore
+keystore/
