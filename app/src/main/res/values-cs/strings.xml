@@ -19,4 +19,20 @@
     <string name="button_test">Vyzkoušet</string>
     <string name="switch_show_all">Zobrazit všechny aplikace</string>
     <string name="switch_mute">Ztlumit zvuk zařízení?</string>
+    <string name="button_internet_settings">Nastavení testu internetu</string>
+    <string name="switch_wait_internet">Před spuštěním aplikace počkat na internet?</string>
+    <string name="internet_timeout">Časový limit testu internetu</string>
+    <string name="internet_fail_action">Když internet není dostupný</string>
+    <string name="fail_launch">Spustit aplikaci i tak</string>
+    <string name="fail_skip">Nespouštět nic</string>
+    <string name="fail_retry">Zkusit znovu později</string>
+    <string name="internet_retry_interval">Opakovat po (sekundy)</string>
+    <string name="internet_retry_count">Počet opakování</string>
+    <string name="internet_retry_final">Po posledním pokusu</string>
+    <string name="start_delay">Zpoždění startu po ověření internetu (sekundy)</string>
+    <string name="switch_internet_toast">Zobrazit krátkou zprávu o výsledku na obrazovce?</string>
+    <string name="custom_value">Vlastní hodnota (sekundy)</string>
+    <string name="toast_internet_ok">Internet OK, spouštím…</string>
+    <string name="toast_internet_launch_anyway">Internet nedostupný, spouštím i tak</string>
+    <string name="toast_internet_skip">Internet nedostupný, aplikace nespuštěna</string>
 </resources>

@@ -19,4 +19,20 @@
     <string name="button_test">Тест...</string>
     <string name="switch_show_all">Показывать все приложения</string>
     <string name="switch_mute">Отключать звук устройства?</string>
+    <string name="button_internet_settings">Настройки проверки интернета</string>
+    <string name="switch_wait_internet">Ждать интернет перед запуском приложения?</string>
+    <string name="internet_timeout">Тайм-аут проверки интернета</string>
+    <string name="internet_fail_action">Если интернет недоступен</string>
+    <string name="fail_launch">Всё равно запустить приложение</string>
+    <string name="fail_skip">Ничего не запускать</string>
+    <string name="fail_retry">Повторить позже</string>
+    <string name="internet_retry_interval">Повторять через (секунды)</string>
+    <string name="internet_retry_count">Количество повторов</string>
+    <string name="internet_retry_final">После последней попытки</string>
+    <string name="start_delay">Задержка запуска после проверки интернета (секунды)</string>
+    <string name="switch_internet_toast">Показывать короткое сообщение о результате?</string>
+    <string name="custom_value">Своё значение (секунды)</string>
+    <string name="toast_internet_ok">Интернет есть, запускаю…</string>
+    <string name="toast_internet_launch_anyway">Интернета нет, всё равно запускаю</string>
+    <string name="toast_internet_skip">Интернета нет, приложение не запущено</string>
 </resources>

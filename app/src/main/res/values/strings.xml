@@ -19,4 +19,20 @@
     <string name="button_test">Test</string>
     <string name="switch_show_all">Show all apps</string>
     <string name="switch_mute">Mute device?</string>
+    <string name="button_internet_settings">Internet check settings</string>
+    <string name="switch_wait_internet">Wait for internet before launching the app?</string>
+    <string name="internet_timeout">Internet check timeout</string>
+    <string name="internet_fail_action">If internet is not available</string>
+    <string name="fail_launch">Launch the app anyway</string>
+    <string name="fail_skip">Do not launch anything</string>
+    <string name="fail_retry">Retry later</string>
+    <string name="internet_retry_interval">Retry after (seconds)</string>
+    <string name="internet_retry_count">Number of retries</string>
+    <string name="internet_retry_final">After the last retry</string>
+    <string name="start_delay">Start delay after internet is OK (seconds)</string>
+    <string name="switch_internet_toast">Show a short on-screen message about the result?</string>
+    <string name="custom_value">Custom value (seconds)</string>
+    <string name="toast_internet_ok">Internet OK, launching…</string>
+    <string name="toast_internet_launch_anyway">Internet unavailable, launching anyway</string>
+    <string name="toast_internet_skip">Internet unavailable, app not launched</string>
 </resources>

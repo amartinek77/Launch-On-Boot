@@ -31,6 +31,7 @@ Tento repozitář je fork [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/
 - Výběr aplikací s televizním rozhraním Leanback.
 - Spuštění aplikace „Živé kanály“ / Live Channels.
 - Tlačítko pro vyzkoušení vybrané aplikace.
+- Čekání na internet před spuštěním (1.4.2, tlačítko **Nastavení testu internetu**; ve výchozím stavu zapnuto): aplikace se spustí, jakmile síť potvrdí skutečný přístup k internetu (`NET_CAPABILITY_VALIDATED`). Nastavitelné: časový limit testu (10/30/60/120 s nebo vlastní, výchozí 60 s); co dělat, když test neprojde — spustit i tak (výchozí), nespouštět nic, nebo zkusit znovu po X sekundách nejvýše N-krát a pak spustit / nespustit; volitelné zpoždění startu po ověření internetu; volitelná krátká zpráva o výsledku na obrazovce. Vyžaduje jen `ACCESS_NETWORK_STATE`, ne `INTERNET`.
 - Rozhraní v angličtině, češtině a ruštině.
 
 ## Instalace a nastavení

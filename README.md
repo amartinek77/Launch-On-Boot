@@ -31,6 +31,7 @@ This repository is a fork of [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-
 - Select TV/Leanback-compatible apps.
 - Support for launching the Live Channels / TV app.
 - Test the selected app from the interface.
+- Wait for internet before launching (1.4.2, **Internet check settings** button; on by default): the app is started once the network has validated internet access (`NET_CAPABILITY_VALIDATED`). Options: check timeout (10/30/60/120 s or custom, default 60 s); what to do when the check fails — launch anyway (default), launch nothing, or retry every X seconds up to N times and then launch / not launch; optional start delay after internet is OK; optional short on-screen message about the result. Uses only `ACCESS_NETWORK_STATE`, no `INTERNET` permission.
 - English, Czech, and Russian UI.
 
 ## How to automatically launch an app when Android TV starts

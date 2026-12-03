@@ -124,6 +124,12 @@ public class MainActivity extends AppCompatActivity {
         if (!getResources().getBoolean(R.bool.DEBUG_FLAG_TEST_BUTTON)) {
             findViewById(R.id.button_test).setVisibility(GONE);
         }
+        findViewById(R.id.button_internet_settings).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, InternetSettingsActivity.class));
+            }
+        });
         findViewById(R.id.button_test).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

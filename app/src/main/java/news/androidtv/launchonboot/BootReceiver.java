@@ -60,7 +60,7 @@ public class BootReceiver extends BroadcastReceiver {
                 context.getResources().getBoolean(R.bool.TIF_SUPPORT) &&
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             Intent i = new Intent(Intent.ACTION_VIEW, TvContract.Channels.CONTENT_URI);
-            launchTarget(context, i, isBootAction(action));
+            LaunchCoordinator.request(context, i, isBootAction(action));
         } else if (!settingsManager.getString(SettingsManagerConstants.LAUNCH_ACTIVITY).isEmpty()) {
             Intent i = context.getPackageManager().getLeanbackLaunchIntentForPackage(
                         settingsManager.getString(SettingsManagerConstants.LAUNCH_ACTIVITY));
@@ -73,7 +73,7 @@ public class BootReceiver extends BroadcastReceiver {
                 Toast.makeText(context, R.string.null_intent, Toast.LENGTH_SHORT).show();
                 return;
             }
-            launchTarget(context, i, isBootAction(action));
+            LaunchCoordinator.request(context, i, isBootAction(action));
         }
     }
 
