@@ -1,6 +1,6 @@
 # Launch-On-Boot — Android TV app auto-start
 
-[Česky](README.cs.md) · [English](#) · [Русский FAQ](FAQ.ru.md) · [FAQ](FAQ.md)
+[Česky](README.cs.md) · [English](#) · [FAQ](FAQ.md)
 
 **Launch-On-Boot** is a free Android TV utility that can automatically open a selected installed application when the device boots. It is useful for TV boxes, media players, kiosk-style installations, and digital signage, where you want an app to open after startup instead of choosing it from the home screen.
 
@@ -53,7 +53,7 @@ Czech-language screenshots are in the [Czech README](README.cs.md).
 
 ## FAQ and troubleshooting
 
-See [FAQ.md](FAQ.md) (English), [FAQ.cs.md](FAQ.cs.md) (Czech), and [FAQ.ru.md](FAQ.ru.md) (Russian), including:
+See [FAQ.md](FAQ.md) (English) and [FAQ.cs.md](FAQ.cs.md) (Czech), including:
 
 - How to start an app automatically after Android TV reboot
 - Starting an app when Android TV wakes up

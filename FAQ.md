@@ -1,6 +1,6 @@
 # Launch-On-Boot — FAQ
 
-[Česky](README.cs.md) · [English README](README.md) · [FAQ česky](FAQ.cs.md) · [FAQ по-русски](FAQ.ru.md)
+[Česky](README.cs.md) · [English README](README.md) · [FAQ česky](FAQ.cs.md)
 
 ## How do I set an app to launch automatically after Android TV starts or reboots?
 

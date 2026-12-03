@@ -1,6 +1,6 @@
 # Launch-On-Boot — autostart aplikací na Android TV
 
-[Česky](#) · [English](README.md) · [Русский FAQ](FAQ.ru.md) · [FAQ](FAQ.cs.md)
+[Česky](#) · [English](README.md) · [FAQ](FAQ.cs.md)
 
 **Launch-On-Boot** je bezplatná utilita pro Android TV, která po zapnutí nebo restartu zařízení automaticky spustí vybranou nainstalovanou aplikaci. Hodí se pro TV boxy, mediální přehrávače, informační obrazovky nebo režim kiosku, kdy má naskočit aplikace místo plochy.
 
@@ -50,7 +50,7 @@ Parametry sestavení: `minSdk 21`, `targetSdk 34`, verze `1.4.1`. Tyto hodnoty n
 
 ## Časté otázky
 
-Odpovědi česky jsou v [FAQ.cs.md](FAQ.cs.md). Anglicky: [FAQ.md](FAQ.md). Rusky: [FAQ.ru.md](FAQ.ru.md).
+Odpovědi česky jsou v [FAQ.cs.md](FAQ.cs.md). Anglicky: [FAQ.md](FAQ.md).
 
 ## Licence
 

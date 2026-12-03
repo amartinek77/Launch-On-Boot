@@ -1,6 +1,6 @@
 # Launch-On-Boot — časté otázky
 
-[Česky README](README.cs.md) · [English README](README.md) · [FAQ (English)](FAQ.md) · [FAQ по-русски](FAQ.ru.md)
+[Česky README](README.cs.md) · [English README](README.md) · [FAQ (English)](FAQ.md)
 
 ## Jak nastavím autostart aplikace po zapnutí nebo restartu Android TV?
 
