@@ -76,7 +76,7 @@ final class LaunchCoordinator {
         }
         SettingsManager sm = new SettingsManager(app);
         boolean wait = sm.getBoolean(SettingsManagerConstants.WAIT_INTERNET, true);
-        int delay = readInt(sm, SettingsManagerConstants.START_DELAY_S, 0, 0, 600);
+        int delay = readInt(sm, SettingsManagerConstants.START_DELAY_S, 0, 0, 300);
 
         if (!wait && delay == 0) {
             launchNow(app, intent, boot, false);
@@ -188,14 +188,14 @@ final class LaunchCoordinator {
             this.boot = boot;
             this.wait = wait;
             this.delayS = delayS;
-            timeoutS = readInt(sm, SettingsManagerConstants.INTERNET_TIMEOUT_S, 60, 1, 3600);
+            timeoutS = readInt(sm, SettingsManagerConstants.INTERNET_TIMEOUT_S, 60, 5, 600);
             String fa = sm.getString(SettingsManagerConstants.INTERNET_FAIL_ACTION,
                     SettingsManagerConstants.FAIL_LAUNCH);
             failAction = (SettingsManagerConstants.FAIL_SKIP.equals(fa)
                     || SettingsManagerConstants.FAIL_RETRY.equals(fa))
                     ? fa : SettingsManagerConstants.FAIL_LAUNCH;
-            retryIntervalS = readInt(sm, SettingsManagerConstants.INTERNET_RETRY_INTERVAL_S, 30, 1, 3600);
-            retryCount = readInt(sm, SettingsManagerConstants.INTERNET_RETRY_COUNT, 3, 0, 20);
+            retryIntervalS = readInt(sm, SettingsManagerConstants.INTERNET_RETRY_INTERVAL_S, 30, 5, 600);
+            retryCount = readInt(sm, SettingsManagerConstants.INTERNET_RETRY_COUNT, 3, 1, 20);
             String ff = sm.getString(SettingsManagerConstants.INTERNET_RETRY_FINAL_ACTION,
                     SettingsManagerConstants.FAIL_LAUNCH);
             finalAction = SettingsManagerConstants.FAIL_SKIP.equals(ff)

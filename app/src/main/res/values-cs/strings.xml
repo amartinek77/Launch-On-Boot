@@ -31,9 +31,12 @@
     <string name="internet_retry_final">Po posledním pokusu</string>
     <string name="start_delay">Zpoždění startu po ověření internetu (sekundy)</string>
     <string name="switch_internet_toast">Zobrazit krátkou zprávu o výsledku na obrazovce?</string>
-    <string name="custom_value">Vlastní hodnota (sekundy)</string>
     <string name="toast_internet_ok">Internet OK, spouštím…</string>
     <string name="toast_internet_launch_anyway">Internet nedostupný, spouštím i tak</string>
     <string name="toast_internet_skip">Internet nedostupný, aplikace nespuštěna</string>
+    <string name="button_confirm">OK</string>
+    <string name="button_cancel">Zrušit</string>
+    <string name="edit_number_hint">◀ méně / více ▶</string>
+    <string name="unit_seconds">s</string>
     <string name="editing_value">Upravuješ: %1$s = %2$s</string>
 </resources>

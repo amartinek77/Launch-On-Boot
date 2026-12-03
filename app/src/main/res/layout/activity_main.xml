@@ -5,6 +5,9 @@
     android:id="@+id/activity_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:padding="32dp"
     tools:context="news.androidtv.launchonboot.MainActivity">
 
     <RelativeLayout
@@ -33,9 +36,12 @@
 
     <RelativeLayout android:layout_width="match_parent"
         android:id="@+id/settings"
-        android:paddingEnd="16dp"
-        android:paddingTop="36dp"
-        android:paddingStart="16dp"
+        android:paddingEnd="32dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="32dp"
+        android:paddingStart="32dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
         android:background="@color/darker"
         android:layout_toEndOf="@id/leftPane"
         android:layout_height="match_parent"

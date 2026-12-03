@@ -1,13 +1,13 @@
 package news.androidtv.launchonboot;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
+import android.app.Dialog;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
@@ -18,10 +18,24 @@ import android.widget.TextView;
 /**
  * Settings for the "wait for internet before launching" feature.
  * Built for a TV remote: every row is a focusable button or switch with a
- * high-contrast focused state, and numeric values are edited with +/- and
- * the D-pad rather than a software keyboard.
+ * high-contrast focused state (background + stroke, no scale). Numeric values
+ * are edited in a custom dialog: left/right change the value, up/down
+ * move focus between OK and Cancel.
  */
 public class InternetSettingsActivity extends Activity {
+    private static final int TIMEOUT_MIN = 5;
+    private static final int TIMEOUT_MAX = 600;
+    private static final int TIMEOUT_STEP = 5;
+    private static final int RETRY_AFTER_MIN = 5;
+    private static final int RETRY_AFTER_MAX = 600;
+    private static final int RETRY_AFTER_STEP = 5;
+    private static final int RETRY_COUNT_MIN = 1;
+    private static final int RETRY_COUNT_MAX = 20;
+    private static final int RETRY_COUNT_STEP = 1;
+    private static final int DELAY_MIN = 0;
+    private static final int DELAY_MAX = 300;
+    private static final int DELAY_STEP = 5;
+
     private SettingsManager sm;
     private LinearLayout root;
     private Switch swWait;
@@ -41,18 +55,28 @@ public class InternetSettingsActivity extends Activity {
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(getResources().getColor(R.color.darker));
         sv.setFillViewport(true);
+        sv.setClipToPadding(false);
+        sv.setClipChildren(false);
+        sv.setPadding(dp(32), dp(32), dp(32), dp(32));
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        int pad = dp(32);
-        root.setPadding(pad, dp(24), pad, dp(24));
+        root.setClipToPadding(false);
+        root.setClipChildren(false);
+        root.setPadding(dp(8), dp(8), dp(8), dp(8));
         sv.addView(root, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         setContentView(sv);
+        if (sv.getParent() instanceof ViewGroup) {
+            ViewGroup parent = (ViewGroup) sv.getParent();
+            parent.setClipChildren(false);
+            parent.setClipToPadding(false);
+        }
 
         TextView heading = new TextView(this);
         heading.setText(R.string.button_internet_settings);
         heading.setTextColor(getResources().getColor(R.color.button_text));
         heading.setTextSize(22);
+        heading.setFocusable(false);
         heading.setPadding(0, 0, 0, dp(16));
         root.addView(heading);
 
@@ -61,7 +85,7 @@ public class InternetSettingsActivity extends Activity {
         btTimeout.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 editNumber(R.string.internet_timeout, SettingsManagerConstants.INTERNET_TIMEOUT_S,
-                        60, 1, 3600, 5, new int[]{10, 30, 60, 120});
+                        60, TIMEOUT_MIN, TIMEOUT_MAX, TIMEOUT_STEP, true);
             }
         });
         btFail = addRow();
@@ -78,15 +102,15 @@ public class InternetSettingsActivity extends Activity {
         btInterval.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 editNumber(R.string.internet_retry_interval,
-                        SettingsManagerConstants.INTERNET_RETRY_INTERVAL_S, 30, 1, 3600, 5,
-                        new int[]{10, 30, 60, 120});
+                        SettingsManagerConstants.INTERNET_RETRY_INTERVAL_S, 30,
+                        RETRY_AFTER_MIN, RETRY_AFTER_MAX, RETRY_AFTER_STEP, true);
             }
         });
         btCount = addRow();
         btCount.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 editNumber(R.string.internet_retry_count, SettingsManagerConstants.INTERNET_RETRY_COUNT,
-                        3, 0, 20, 1, new int[]{1, 2, 3, 5, 10});
+                        3, RETRY_COUNT_MIN, RETRY_COUNT_MAX, RETRY_COUNT_STEP, false);
             }
         });
         btFinal = addRow();
@@ -103,7 +127,7 @@ public class InternetSettingsActivity extends Activity {
         btDelay.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 editNumber(R.string.start_delay, SettingsManagerConstants.START_DELAY_S,
-                        0, 0, 600, 1, new int[]{0, 5, 10, 30, 60});
+                        0, DELAY_MIN, DELAY_MAX, DELAY_STEP, true);
             }
         });
         swToast = addSwitch(R.string.switch_internet_toast, SettingsManagerConstants.SHOW_INTERNET_TOAST, false);
@@ -118,6 +142,7 @@ public class InternetSettingsActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(10);
+        lp.bottomMargin = dp(4);
         return lp;
     }
 
@@ -129,7 +154,7 @@ public class InternetSettingsActivity extends Activity {
         s.setBackgroundResource(R.drawable.bg_focus_frame);
         s.setFocusable(true);
         s.setClickable(true);
-        s.setPadding(dp(8), dp(10), dp(8), dp(10));
+        s.setPadding(dp(12), dp(12), dp(12), dp(12));
         s.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton b, boolean checked) {
@@ -138,7 +163,6 @@ public class InternetSettingsActivity extends Activity {
             }
         });
         root.addView(s, rowLp());
-        TvFocus.apply(s);
         return s;
     }
 
@@ -153,7 +177,6 @@ public class InternetSettingsActivity extends Activity {
         b.setMinHeight(dp(52));
         b.setPadding(dp(16), dp(12), dp(16), dp(12));
         root.addView(b, rowLp());
-        TvFocus.apply(b);
         return b;
     }
 
@@ -174,20 +197,20 @@ public class InternetSettingsActivity extends Activity {
         boolean retry = SettingsManagerConstants.FAIL_RETRY.equals(fail);
         String fin = sm.getString(SettingsManagerConstants.INTERNET_RETRY_FINAL_ACTION,
                 SettingsManagerConstants.FAIL_LAUNCH);
-        if (SettingsManagerConstants.FAIL_SKIP.equals(fin) == false
-                && SettingsManagerConstants.FAIL_LAUNCH.equals(fin) == false) {
+        if (!SettingsManagerConstants.FAIL_SKIP.equals(fin)
+                && !SettingsManagerConstants.FAIL_LAUNCH.equals(fin)) {
             fin = SettingsManagerConstants.FAIL_LAUNCH;
         }
         btTimeout.setText(getString(R.string.internet_timeout) + ": "
-                + num(SettingsManagerConstants.INTERNET_TIMEOUT_S, 60, 1, 3600) + " s");
+                + num(SettingsManagerConstants.INTERNET_TIMEOUT_S, 60, TIMEOUT_MIN, TIMEOUT_MAX) + " s");
         btFail.setText(getString(R.string.internet_fail_action) + ": " + failLabel(fail));
         btInterval.setText(getString(R.string.internet_retry_interval) + ": "
-                + num(SettingsManagerConstants.INTERNET_RETRY_INTERVAL_S, 30, 1, 3600) + " s");
+                + num(SettingsManagerConstants.INTERNET_RETRY_INTERVAL_S, 30, RETRY_AFTER_MIN, RETRY_AFTER_MAX) + " s");
         btCount.setText(getString(R.string.internet_retry_count) + ": "
-                + num(SettingsManagerConstants.INTERNET_RETRY_COUNT, 3, 0, 20));
+                + num(SettingsManagerConstants.INTERNET_RETRY_COUNT, 3, RETRY_COUNT_MIN, RETRY_COUNT_MAX));
         btFinal.setText(getString(R.string.internet_retry_final) + ": " + failLabel(fin));
         btDelay.setText(getString(R.string.start_delay) + ": "
-                + num(SettingsManagerConstants.START_DELAY_S, 0, 0, 600) + " s");
+                + num(SettingsManagerConstants.START_DELAY_S, 0, DELAY_MIN, DELAY_MAX) + " s");
         btTimeout.setEnabled(on);
         btFail.setEnabled(on);
         btInterval.setEnabled(on && retry);
@@ -211,147 +234,206 @@ public class InternetSettingsActivity extends Activity {
             }
         }
         final int[] selected = {checked};
-        AlertDialog dialog = new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle(title)
-                .setSingleChoiceItems(items, checked, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface d, int which) {
-                        selected[0] = which;
-                    }
-                })
-                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface d, int which) {
-                        sm.setString(key, values[selected[0]]);
-                        refresh();
-                    }
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .create();
+        // Custom buttons so D-pad focus uses the same yellow fill + white stroke.
+        final Dialog dialog = new Dialog(this, R.style.TvDialog);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackgroundColor(getResources().getColor(R.color.darker));
+        box.setClipToPadding(false);
+        box.setClipChildren(false);
+        box.setPadding(dp(32), dp(24), dp(32), dp(24));
+        TextView heading = new TextView(this);
+        heading.setText(title);
+        heading.setTextColor(getResources().getColor(R.color.button_text));
+        heading.setTextSize(20);
+        heading.setFocusable(false);
+        heading.setPadding(0, 0, 0, dp(12));
+        box.addView(heading);
+        final Button[] optionButtons = new Button[items.length];
+        for (int i = 0; i < items.length; i++) {
+            final int index = i;
+            Button opt = new Button(this, null, 0, R.style.TvRowButton);
+            opt.setAllCaps(false);
+            opt.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            opt.setBackgroundResource(R.drawable.bg_row);
+            opt.setTextColor(getResources().getColorStateList(R.color.text_row));
+            opt.setFocusable(true);
+            opt.setClickable(true);
+            opt.setMinHeight(dp(52));
+            opt.setPadding(dp(16), dp(12), dp(16), dp(12));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = dp(8);
+            box.addView(opt, lp);
+            optionButtons[i] = opt;
+            opt.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    selected[0] = index;
+                    refreshChoiceMarks(optionButtons, items, selected[0]);
+                }
+            });
+        }
+        refreshChoiceMarks(optionButtons, items, selected[0]);
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setGravity(Gravity.END);
+        actions.setClipToPadding(false);
+        actions.setClipChildren(false);
+        actions.setPadding(0, dp(16), 0, 0);
+        Button cancel = styledDialogButton(getString(R.string.button_cancel));
+        Button ok = styledDialogButton(getString(R.string.button_confirm));
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        blp.setMargins(dp(8), 0, 0, 0);
+        actions.addView(ok, blp);
+        actions.addView(cancel, blp);
+        box.addView(actions, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ok.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                sm.setString(key, values[selected[0]]);
+                refresh();
+                dialog.dismiss();
+            }
+        });
+        cancel.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
+        dialog.setContentView(box);
+        dialog.setCancelable(true);
         dialog.show();
-        styleDialogButtons(dialog);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            View decor = dialog.getWindow().getDecorView();
+            if (decor instanceof ViewGroup) {
+                ((ViewGroup) decor).setClipChildren(false);
+                ((ViewGroup) decor).setClipToPadding(false);
+            }
+        }
+        optionButtons[selected[0]].requestFocus();
+    }
+
+    private void refreshChoiceMarks(Button[] buttons, CharSequence[] items, int selected) {
+        for (int i = 0; i < buttons.length; i++) {
+            String mark = (i == selected) ? "●  " : "○  ";
+            buttons[i].setText(mark + items[i]);
+        }
     }
 
     private void editNumber(final int titleRes, final String key, final int def,
-                            final int min, final int max, final int step, final int[] presets) {
-        final int initial = num(key, def, min, max);
-        final int[] value = {initial};
+                            final int min, final int max, final int step,
+                            final boolean secondsUnit) {
+        final int[] value = {num(key, def, min, max)};
+        final Dialog dialog = new Dialog(this, R.style.TvDialog) {
+            @Override
+            public boolean dispatchKeyEvent(KeyEvent event) {
+                int code = event.getKeyCode();
+                if (code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT) {
+                    // Left/right always change the value, even when OK or Cancel is focused.
+                    if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                        int delta = (code == KeyEvent.KEYCODE_DPAD_RIGHT) ? step : -step;
+                        value[0] = LaunchCoordinator.clamp(value[0] + delta, min, max);
+                        // updateLabels is assigned after the dialog is constructed; invoked via tag.
+                        Runnable u = (Runnable) getWindow().getDecorView().getTag();
+                        if (u != null) {
+                            u.run();
+                        }
+                    }
+                    return true;
+                }
+                if (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_DPAD_DOWN) {
+                    if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+                        View ok = findViewById(R.id.edit_number_ok);
+                        View cancel = findViewById(R.id.edit_number_cancel);
+                        if (ok != null && cancel != null) {
+                            if (ok.hasFocus()) {
+                                cancel.requestFocus();
+                            } else {
+                                ok.requestFocus();
+                            }
+                        }
+                    }
+                    return true;
+                }
+                return super.dispatchKeyEvent(event);
+            }
+        };
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.dialog_edit_number);
+        dialog.setCancelable(true);
+        dialog.setCanceledOnTouchOutside(true);
 
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        int pad = dp(24);
-        box.setPadding(pad, dp(16), pad, dp(8));
+        final TextView title = dialog.findViewById(R.id.edit_number_title);
+        final TextView number = dialog.findViewById(R.id.edit_number_value);
+        final TextView hint = dialog.findViewById(R.id.edit_number_hint);
+        final Button ok = dialog.findViewById(R.id.edit_number_ok);
+        final Button cancel = dialog.findViewById(R.id.edit_number_cancel);
 
-        final TextView editing = new TextView(this);
-        editing.setTextColor(getResources().getColor(R.color.button_text));
-        editing.setTextSize(20);
-        editing.setPadding(0, 0, 0, dp(16));
-        box.addView(editing);
-
-        LinearLayout stepper = new LinearLayout(this);
-        stepper.setOrientation(LinearLayout.HORIZONTAL);
-        stepper.setGravity(Gravity.CENTER);
-        final Button minus = styledButton("−");
-        final TextView number = new TextView(this);
-        number.setTextColor(getResources().getColor(R.color.focus_fill));
-        number.setTextSize(36);
-        number.setGravity(Gravity.CENTER);
-        number.setMinWidth(dp(96));
-        number.setPadding(dp(16), dp(8), dp(16), dp(8));
-        number.setBackgroundResource(R.drawable.bg_focus_frame);
-        number.setFocusable(true);
-        number.setClickable(true);
-        final Button plus = styledButton("+");
-        stepper.addView(minus);
-        stepper.addView(number);
-        stepper.addView(plus);
-        box.addView(stepper);
-
-        LinearLayout presetsRow = new LinearLayout(this);
-        presetsRow.setOrientation(LinearLayout.HORIZONTAL);
-        presetsRow.setGravity(Gravity.CENTER);
-        presetsRow.setPadding(0, dp(16), 0, 0);
-        box.addView(presetsRow);
+        title.setFocusable(false);
+        title.setClickable(false);
+        number.setFocusable(false);
+        number.setClickable(false);
+        hint.setFocusable(false);
+        hint.setClickable(false);
+        ok.setNextFocusUpId(R.id.edit_number_cancel);
+        ok.setNextFocusDownId(R.id.edit_number_cancel);
+        ok.setNextFocusLeftId(R.id.edit_number_ok);
+        ok.setNextFocusRightId(R.id.edit_number_ok);
+        cancel.setNextFocusUpId(R.id.edit_number_ok);
+        cancel.setNextFocusDownId(R.id.edit_number_ok);
+        cancel.setNextFocusLeftId(R.id.edit_number_cancel);
+        cancel.setNextFocusRightId(R.id.edit_number_cancel);
 
         final Runnable update = new Runnable() {
             @Override
             public void run() {
                 value[0] = LaunchCoordinator.clamp(value[0], min, max);
-                String shown = String.valueOf(value[0]);
+                String shown = secondsUnit
+                        ? (value[0] + " " + getString(R.string.unit_seconds))
+                        : String.valueOf(value[0]);
                 number.setText(shown);
-                editing.setText(getString(R.string.editing_value, getString(titleRes), shown));
-                minus.setEnabled(value[0] > min);
-                plus.setEnabled(value[0] < max);
+                title.setText(getString(R.string.editing_value, getString(titleRes), shown));
             }
         };
-        minus.setOnClickListener(new View.OnClickListener() {
+        dialog.getWindow().getDecorView().setTag(update);
+
+        ok.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                value[0] -= step;
-                update.run();
+                sm.setString(key, String.valueOf(LaunchCoordinator.clamp(value[0], min, max)));
+                refresh();
+                dialog.dismiss();
             }
         });
-        plus.setOnClickListener(new View.OnClickListener() {
+        cancel.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                value[0] += step;
-                update.run();
+                dialog.dismiss();
             }
         });
-        for (final int preset : presets) {
-            Button pb = styledButton(String.valueOf(preset));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.setMargins(dp(4), 0, dp(4), 0);
-            presetsRow.addView(pb, lp);
-            pb.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    value[0] = preset;
-                    update.run();
-                }
-            });
-        }
         update.run();
 
-        final AlertDialog dialog = new AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setView(box)
-                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface d, int which) {
-                        sm.setString(key, String.valueOf(LaunchCoordinator.clamp(value[0], min, max)));
-                        refresh();
-                    }
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .create();
-        // When the value itself is focused, left/right/up/down adjust it.
-        // Focus can still move to +/−, presets, OK and Cancel.
-        number.setOnKeyListener(new View.OnKeyListener() {
-            @Override
-            public boolean onKey(View v, int keyCode, KeyEvent event) {
-                if (event.getAction() != KeyEvent.ACTION_DOWN) {
-                    return false;
-                }
-                if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT || keyCode == KeyEvent.KEYCODE_DPAD_DOWN
-                        || keyCode == KeyEvent.KEYCODE_MINUS) {
-                    value[0] -= step;
-                    update.run();
-                    return true;
-                }
-                if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT || keyCode == KeyEvent.KEYCODE_DPAD_UP
-                        || keyCode == KeyEvent.KEYCODE_PLUS) {
-                    value[0] += step;
-                    update.run();
-                    return true;
-                }
-                return false;
+        dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            View decor = dialog.getWindow().getDecorView();
+            if (decor instanceof ViewGroup) {
+                ((ViewGroup) decor).setClipChildren(false);
+                ((ViewGroup) decor).setClipToPadding(false);
+            }
+        }
+        ok.post(new Runnable() {
+            @Override public void run() {
+                ok.requestFocus();
             }
         });
-        dialog.show();
-        styleDialogButtons(dialog);
-        number.requestFocus();
     }
 
-    private Button styledButton(String label) {
-        Button b = new Button(this);
+    private Button styledDialogButton(String label) {
+        Button b = new Button(this, null, 0, R.style.TvButton);
         b.setText(label);
         b.setAllCaps(false);
         b.setBackgroundResource(R.drawable.bg_button);
@@ -359,23 +441,8 @@ public class InternetSettingsActivity extends Activity {
         b.setFocusable(true);
         b.setClickable(true);
         b.setMinHeight(dp(52));
-        b.setMinWidth(dp(64));
-        b.setPadding(dp(16), dp(8), dp(16), dp(8));
-        TvFocus.apply(b);
+        b.setMinWidth(dp(72));
+        b.setPadding(dp(16), dp(10), dp(16), dp(10));
         return b;
-    }
-
-    private void styleDialogButtons(AlertDialog dialog) {
-        int[] ids = {android.R.id.button1, android.R.id.button2, android.R.id.button3};
-        for (int id : ids) {
-            Button b = dialog.getButton(id);
-            if (b == null) continue;
-            b.setBackgroundResource(R.drawable.bg_button);
-            b.setTextColor(getResources().getColorStateList(R.color.text_button));
-            b.setFocusable(true);
-            b.setAllCaps(false);
-            b.setPadding(dp(16), dp(8), dp(16), dp(8));
-            TvFocus.apply(b);
-        }
     }
 }

@@ -33,6 +33,16 @@
         <item name="android:textAlignment">viewStart</item>
     </style>
 
+    <style name="TvDialog" parent="Theme.AppCompat.Dialog">
+        <item name="android:windowBackground">@color/darker</item>
+        <item name="android:windowTitleStyle">@null</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:buttonStyle">@style/TvButton</item>
+        <item name="buttonStyle">@style/TvButton</item>
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorAccent">@color/focus_fill</item>
+    </style>
+
     <style name="Onboard" parent="Theme.Leanback.Onboarding">
         <item name="defaultBrandColor">@color/colorPrimary</item>
         <item name="defaultBrandColorDark">@color/colorPrimaryDark</item>

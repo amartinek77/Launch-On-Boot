@@ -31,9 +31,12 @@
     <string name="internet_retry_final">После последней попытки</string>
     <string name="start_delay">Задержка запуска после проверки интернета (секунды)</string>
     <string name="switch_internet_toast">Показывать короткое сообщение о результате?</string>
-    <string name="custom_value">Своё значение (секунды)</string>
     <string name="toast_internet_ok">Интернет есть, запускаю…</string>
     <string name="toast_internet_launch_anyway">Интернета нет, всё равно запускаю</string>
     <string name="toast_internet_skip">Интернета нет, приложение не запущено</string>
+    <string name="button_confirm">OK</string>
+    <string name="button_cancel">Отмена</string>
+    <string name="edit_number_hint">◀ меньше / больше ▶</string>
+    <string name="unit_seconds">s</string>
     <string name="editing_value">Редактируешь: %1$s = %2$s</string>
 </resources>

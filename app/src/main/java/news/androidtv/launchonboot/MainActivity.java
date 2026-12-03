@@ -181,7 +181,6 @@ public class MainActivity extends AppCompatActivity {
                         .show();
             }
         });
-        TvFocus.applyTree(findViewById(R.id.activity_main));
 
         if (DEBUG) {
             Log.d(TAG, launcherApplications.toString());

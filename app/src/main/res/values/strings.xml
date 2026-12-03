@@ -31,9 +31,12 @@
     <string name="internet_retry_final">After the last retry</string>
     <string name="start_delay">Start delay after internet is OK (seconds)</string>
     <string name="switch_internet_toast">Show a short on-screen message about the result?</string>
-    <string name="custom_value">Custom value (seconds)</string>
     <string name="toast_internet_ok">Internet OK, launching…</string>
     <string name="toast_internet_launch_anyway">Internet unavailable, launching anyway</string>
     <string name="toast_internet_skip">Internet unavailable, app not launched</string>
+    <string name="button_confirm">OK</string>
+    <string name="button_cancel">Cancel</string>
+    <string name="edit_number_hint">◀ less / more ▶</string>
+    <string name="unit_seconds">s</string>
     <string name="editing_value">Editing: %1$s = %2$s</string>
 </resources>

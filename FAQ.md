@@ -4,7 +4,7 @@
 
 ## How do I set an app to launch automatically after Android TV starts or reboots?
 
-Install Launch-On-Boot (for example `adb install -r Launch-On-Boot-1.4.3-amartinek77-release.apk`), grant “Display over other apps” if needed (`adb shell appops set news.androidtv.launchonboot SYSTEM_ALERT_WINDOW allow`), **open the app once manually**, enable auto-start, choose an installed app, tap **Test**, and restart the device. Behavior depends on the firmware and on Android TV background-launch restrictions.
+Install Launch-On-Boot (for example `adb install -r Launch-On-Boot-1.4.4-amartinek77-release.apk`), grant “Display over other apps” if needed (`adb shell appops set news.androidtv.launchonboot SYSTEM_ALERT_WINDOW allow`), **open the app once manually**, enable auto-start, choose an installed app, tap **Test**, and restart the device. Behavior depends on the firmware and on Android TV background-launch restrictions.
 
 On Android 14 / Google TV, the overlay permission (`SYSTEM_ALERT_WINDOW`) is typically required. Many TV devices have no settings screen for this; grant it with the ADB `appops` command above. It can also help to exempt the app from battery optimization:
 
@@ -18,7 +18,7 @@ Launch-On-Boot has a setting for launch on wake. Turn it on and try it on your d
 
 ## Can I wait for internet before the selected app launches?
 
-Yes (version 1.4.2). Open **Internet check settings**. The toggle is on by default: Launch-On-Boot waits until the network has validated internet access, then starts the selected app (plus any start delay you set). You can change the check timeout (10/30/60/120 seconds or a custom value, default 60 s). If the check fails, choose to launch anyway (default), launch nothing, or retry every X seconds up to N times and then launch or not launch. An optional short Toast can report the result. This uses only `ACCESS_NETWORK_STATE`; the app does not request the `INTERNET` permission.
+Yes (version 1.4.2). Open **Internet check settings**. The toggle is on by default: Launch-On-Boot waits until the network has validated internet access, then starts the selected app (plus any start delay you set). You can change the check timeout (default 60 s) in a dialog: D-pad left decreases the value, right increases it (hold to repeat; times change in steps of 5 seconds). Up/down moves between OK and Cancel. If the check fails, choose to launch anyway (default), launch nothing, or retry every X seconds up to N times and then launch or not launch. An optional short Toast can report the result. This uses only `ACCESS_NETWORK_STATE`; the app does not request the `INTERNET` permission.
 
 The 1.4.2 internet-check options have not yet been verified on a device. Version 1.4.1 (launch after boot, without this check) was tested on a Skyworth HY4600_Strong with Oneplay.
 
