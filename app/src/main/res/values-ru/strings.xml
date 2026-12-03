@@ -1,10 +1,6 @@
 <resources>
     <string name="app_name">Запуск при загрузке</string>
-    <string name="credits">Это приложение позволяет автоматически запускать выбранное приложение при включении или перезагрузке устройства.
-
-Основано на Launch On Boot от Interactive TV Lab (через русскую версию d-p4d-67).
-Доработано Jubilant.cz с помощью Grok.
-Исходный код открыт на GitHub (лицензия MIT).</string>
+    <string name="credits">Это приложение позволяет автоматически запускать выбранное приложение при включении или перезагрузке устройства.\n\nОсновано на Launch On Boot от Interactive TV Lab (через русскую версию d-p4d-67).\nДоработано Jubilant.cz с помощью Grok.\nИсходный код открыт на GitHub (лицензия MIT).</string>
     <string name="null_intent">Не удается найти действие для запуска</string>
     <string name="onboarding_title_welcome">Добро пожаловать!!!</string>
     <string name="onboarding_description_welcome">Это краткое руководство поможет вам начать работу.</string>
