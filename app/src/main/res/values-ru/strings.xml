@@ -35,4 +35,5 @@
     <string name="toast_internet_ok">Интернет есть, запускаю…</string>
     <string name="toast_internet_launch_anyway">Интернета нет, всё равно запускаю</string>
     <string name="toast_internet_skip">Интернета нет, приложение не запущено</string>
+    <string name="editing_value">Редактируешь: %1$s = %2$s</string>
 </resources>

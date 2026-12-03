@@ -181,20 +181,7 @@ public class MainActivity extends AppCompatActivity {
                         .show();
             }
         });
-        mButtonSelectApp.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View v, boolean hasFocus) {
-                v.setBackgroundColor(hasFocus ? getResources().getColor(R.color.colorAccent) :
-                        getResources().getColor(R.color.colorPrimaryDark));
-            }
-        });
-        findViewById(R.id.button_test).setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View v, boolean hasFocus) {
-                v.setBackgroundColor(hasFocus ? getResources().getColor(R.color.colorAccent) :
-                        getResources().getColor(R.color.colorPrimaryDark));
-            }
-        });
+        TvFocus.applyTree(findViewById(R.id.activity_main));
 
         if (DEBUG) {
             Log.d(TAG, launcherApplications.toString());

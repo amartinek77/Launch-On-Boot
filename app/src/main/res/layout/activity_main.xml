@@ -43,6 +43,8 @@
         <Switch
             android:layout_width="wrap_content"
             android:id="@+id/switch_enable"
+            android:background="@drawable/bg_focus_frame"
+            android:focusable="true"
             android:layout_height="wrap_content" />
         <TextView
             android:layout_width="wrap_content"
@@ -54,6 +56,8 @@
         <Switch
             android:layout_width="wrap_content"
             android:id="@+id/switch_live_channels"
+            android:background="@drawable/bg_focus_frame"
+            android:focusable="true"
             android:visibility="gone"
             android:layout_below="@id/switch_enable"
             android:layout_marginTop="8dp"
@@ -72,6 +76,8 @@
             android:id="@+id/switch_wakeup"
             android:layout_below="@id/switch_live_channels"
             android:layout_marginTop="8dp"
+            android:background="@drawable/bg_focus_frame"
+            android:focusable="true"
             android:layout_height="wrap_content" />
         <TextView
             android:layout_width="wrap_content"
@@ -86,7 +92,9 @@
             android:id="@+id/button_select_app"
             android:layout_below="@id/switch_wakeup"
             android:layout_marginTop="16dp"
-            android:background="@color/colorPrimaryDark"
+            android:background="@drawable/bg_button"
+            android:textColor="@color/text_button"
+            android:focusable="true"
             android:text="@string/button_select_app"
             android:layout_height="wrap_content" />
         <TextView
@@ -101,14 +109,18 @@
             android:id="@+id/button_internet_settings"
             android:layout_below="@id/text_package_name"
             android:layout_marginTop="16dp"
-            android:background="@color/colorPrimaryDark"
+            android:background="@drawable/bg_button"
+            android:textColor="@color/text_button"
+            android:focusable="true"
             android:text="@string/button_internet_settings"
             android:layout_height="wrap_content" />
         <Button
             android:layout_width="wrap_content"
             android:text="@string/button_test"
             android:id="@+id/button_test"
-            android:background="@color/colorPrimaryDark"
+            android:background="@drawable/bg_button"
+            android:textColor="@color/text_button"
+            android:focusable="true"
             android:layout_below="@id/button_internet_settings"
             android:layout_marginTop="32dp"
             android:layout_height="wrap_content" />

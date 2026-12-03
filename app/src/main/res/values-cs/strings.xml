@@ -35,4 +35,5 @@
     <string name="toast_internet_ok">Internet OK, spouštím…</string>
     <string name="toast_internet_launch_anyway">Internet nedostupný, spouštím i tak</string>
     <string name="toast_internet_skip">Internet nedostupný, aplikace nespuštěna</string>
+    <string name="editing_value">Upravuješ: %1$s = %2$s</string>
 </resources>

@@ -4,7 +4,7 @@
 
 ## How do I set an app to launch automatically after Android TV starts or reboots?
 
-Install Launch-On-Boot (for example `adb install -r Launch-On-Boot-1.4.2-amartinek77-release.apk`), grant “Display over other apps” if needed (`adb shell appops set news.androidtv.launchonboot SYSTEM_ALERT_WINDOW allow`), **open the app once manually**, enable auto-start, choose an installed app, tap **Test**, and restart the device. Behavior depends on the firmware and on Android TV background-launch restrictions.
+Install Launch-On-Boot (for example `adb install -r Launch-On-Boot-1.4.3-amartinek77-release.apk`), grant “Display over other apps” if needed (`adb shell appops set news.androidtv.launchonboot SYSTEM_ALERT_WINDOW allow`), **open the app once manually**, enable auto-start, choose an installed app, tap **Test**, and restart the device. Behavior depends on the firmware and on Android TV background-launch restrictions.
 
 On Android 14 / Google TV, the overlay permission (`SYSTEM_ALERT_WINDOW`) is typically required. Many TV devices have no settings screen for this; grant it with the ADB `appops` command above. It can also help to exempt the app from battery optimization:
 

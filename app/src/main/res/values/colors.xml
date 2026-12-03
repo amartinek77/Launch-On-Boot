@@ -5,4 +5,18 @@
     <color name="colorAccent">#03A9F4</color>
     <color name="dark">#333</color>
     <color name="darker">#171717</color>
+
+    <!-- TV / D-pad focus: contrast vs #171717 and vs label text is >= 4.5:1 -->
+    <color name="button_fill">#BF360C</color>
+    <color name="button_stroke">#FF8A65</color>
+    <color name="button_text">#FFFFFF</color>
+    <color name="focus_fill">#FFEB3B</color>
+    <color name="focus_stroke">#FFFFFF</color>
+    <color name="focus_text">#212121</color>
+    <color name="pressed_fill">#FFD54F</color>
+    <color name="row_fill">#2A2A2A</color>
+    <color name="row_stroke">#555555</color>
+    <color name="disabled_fill">#424242</color>
+    <color name="disabled_stroke">#616161</color>
+    <color name="disabled_text">#BDBDBD</color>
 </resources>
