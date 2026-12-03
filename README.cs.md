@@ -6,7 +6,7 @@
 
 **Launch-On-Boot** je bezplatná utilita pro Android TV, která po zapnutí nebo restartu zařízení automaticky spustí vybranou nainstalovanou aplikaci. Hodí se pro TV boxy, mediální přehrávače, informační obrazovky nebo režim kiosku, kdy má naskočit aplikace místo plochy.
 
-Tento repozitář je veřejný fork Aleše Martinka (`amartinek77/Launch-On-Boot`). Aktuální verze aplikace je **1.4.4** (`versionCode` 145). APK zatím není vydané jako GitHub Release; odkaz na stažení z release tu proto není.
+Tento repozitář je veřejný fork Aleše Martinka (`amartinek77/Launch-On-Boot`). Aktuální verze aplikace je **1.4.5** (`versionCode` 146). APK zatím není vydané jako GitHub Release; odkaz na stažení z release tu proto není.
 
 ![Spustit po startu](screenshots/banner-cs.png)
 
@@ -22,9 +22,10 @@ Tento repozitář je fork [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/
 - **Úpravy pro Android 14 / Google TV (API 34):** trvalá popřední služba typu `specialUse` (upstream typ `shortService` končí asi po třech minutách), správné příznaky `exported`, dynamická registrace broadcastů pro probuzení a spořič, spolehlivější spuštění cílové aplikace na pozadí po udělení `SYSTEM_ALERT_WINDOW`.
 - **Test internetu před spuštěním (verze 1.4.2):** volitelné čekání na *ověřené* připojení k internetu (`NET_CAPABILITY_VALIDATED`) před startem vybrané aplikace. Nastavitelný časový limit (výchozí 60 s, šipkami vlevo/vpravo po 5 s); akce, když test neprojde — spustit i tak (výchozí), nespouštět nic, nebo zkusit znovu po X sekundách nejvýše N-krát a pak spustit / nespustit; volitelné zpoždění startu po ověření sítě; volitelná krátká zpráva (Toast) o výsledku na obrazovce. Vyžaduje jen oprávnění `ACCESS_NETWORK_STATE` (ne `INTERNET`).
 - Pevně zadané popisky v layoutech jsou přesunuté do řetězců.
-- Aktuální verze: **1.4.4** (`versionCode` 145). Release na GitHubu z tohoto forku zatím nevychází.
+- Aktuální verze: **1.4.5** (`versionCode` 146). Release na GitHubu z tohoto forku zatím nevychází.
 - **1.4.3 — ostření ovladačem:** tlačítka a řádky nastavení mají vysoce kontrastní stav focusu (světlé pozadí a silný rámeček), aby bylo na televizi jasně vidět, co je vybrané.
 - **1.4.4:** focus už nezvětšuje ovládací prvek (kvůli tomu se na okraji obrazovky ořezával text). Číselné hodnoty (limit, interval opakování, počet pokusů, zpoždění startu) se upravují křížovým ovladačem: doleva snižuje, doprava zvyšuje (držení opakuje krok); nahoru/dolů přepíná **OK** a **Zrušit**. Předvolby v dialogu nejsou.
+- **1.4.5:** text pod bannerem na hlavní obrazovce teď popisuje tento fork (odvozeno od Interactive TV Lab přes d-p4d-67, upravil Jubilant.cz) a už nepřipisuje aplikaci výhradně Interactive TV Lab.
 
 ## Možnosti
 
@@ -43,7 +44,7 @@ Příkazy předpokládají připojené zařízení Android TV / Google TV s povo
 1. Nainstalujte nebo aktualizujte aplikaci bez ztráty stávajícího nastavení:
 
    ```bash
-   adb install -r Launch-On-Boot-1.4.4-amartinek77-release.apk
+   adb install -r Launch-On-Boot-1.4.5-amartinek77-release.apk
    ```
 
 2. Udělte oprávnění „Zobrazit přes jiné aplikace“. Mnoho televizních zařízení pro něj nemá nabídku v nastavení:
@@ -62,7 +63,7 @@ Příkazy předpokládají připojené zařízení Android TV / Google TV s povo
 
 5. Zařízení restartujte a ověřte, že se vybraná aplikace spustí.
 
-Parametry sestavení: `minSdk 21`, `targetSdk 34`, verze `1.4.4` (`versionCode` 145). Tyto hodnoty nezaručují kompatibilitu se všemi telefony, TV boxy ani zařízeními Google TV.
+Parametry sestavení: `minSdk 21`, `targetSdk 34`, verze `1.4.5` (`versionCode` 146). Tyto hodnoty nezaručují kompatibilitu se všemi telefony, TV boxy ani zařízeními Google TV.
 
 ### Odinstalace
 

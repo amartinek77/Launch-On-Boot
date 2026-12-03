@@ -1,6 +1,10 @@
 <resources>
      <string name="app_name">Launch on Boot</string>
-     <string name="credits">Cette application permet aux utilisateurs de configurer une application spécifique à lancer chaque fois que l\'appareil est redémarré.\n\nCréé par l\'Interactive Tv Lab.\nOpen source sur GitHub.</string>
+     <string name="credits">Cette application permet aux utilisateurs de configurer une application spécifique à lancer chaque fois que l\'appareil est redémarré.
+
+Dérivé de Launch On Boot par Interactive TV Lab (via la variante russe de d-p4d-67).
+Modifié par Jubilant.cz à l\'aide de Grok.
+Code source ouvert sur GitHub (licence MIT).</string>
      <string name="null_intent">Impossible de trouver l\'activité à lancer</string>
      <string name="onboarding_title_welcome">Bienvenue dans \"Launch on Boot\"</string>
      <string name="onboarding_description_welcome">Ce petit guide vous aidera à démarrer.</string>

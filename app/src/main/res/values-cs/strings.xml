@@ -1,6 +1,10 @@
 <resources>
     <string name="app_name">Spustit po startu</string>
-    <string name="credits">Tato aplikace umožní po zapnutí nebo restartu zařízení automaticky spustit vybranou aplikaci.\n\nVytvořila Interactive TV Lab.\nZdrojový kód je otevřený na GitHubu.</string>
+    <string name="credits">Tato aplikace umožní po zapnutí nebo restartu zařízení automaticky spustit vybranou aplikaci.
+
+Odvozeno z Launch On Boot od Interactive TV Lab (přes ruskou variantu d-p4d-67).
+Upravil Jubilant.cz pomocí Groka.
+Zdrojový kód je otevřený na GitHubu (licence MIT).</string>
     <string name="null_intent">Nelze najít aktivitu ke spuštění</string>
     <string name="onboarding_title_welcome">Vítejte v „Launch on Boot“</string>
     <string name="onboarding_description_welcome">Tento krátký návod vám pomůže začít.</string>

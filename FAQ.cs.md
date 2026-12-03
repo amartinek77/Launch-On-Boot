@@ -4,7 +4,7 @@
 
 ## Jak nastavím autostart aplikace po zapnutí nebo restartu Android TV?
 
-Nainstalujte Launch-On-Boot (například `adb install -r Launch-On-Boot-1.4.4-amartinek77-release.apk`), v případě potřeby udělte oprávnění „Zobrazit přes jiné aplikace“ (`adb shell appops set news.androidtv.launchonboot SYSTEM_ALERT_WINDOW allow`), **aplikaci po instalaci jednou ručně otevřete**, zapněte autostart, vyberte nainstalovanou aplikaci, stiskněte **Vyzkoušet** a zařízení restartujte. Chování závisí na firmwaru a na omezeních spouštění z pozadí na Android TV.
+Nainstalujte Launch-On-Boot (například `adb install -r Launch-On-Boot-1.4.5-amartinek77-release.apk`), v případě potřeby udělte oprávnění „Zobrazit přes jiné aplikace“ (`adb shell appops set news.androidtv.launchonboot SYSTEM_ALERT_WINDOW allow`), **aplikaci po instalaci jednou ručně otevřete**, zapněte autostart, vyberte nainstalovanou aplikaci, stiskněte **Vyzkoušet** a zařízení restartujte. Chování závisí na firmwaru a na omezeních spouštění z pozadí na Android TV.
 
 Na Android 14 / Google TV je oprávnění `SYSTEM_ALERT_WINDOW` typicky potřeba. Mnoho televizních zařízení pro něj nemá nabídku v nastavení; udělte ho výše uvedeným příkazem `appops`. Pomůže také vyjmout aplikaci z optimalizace baterie:
 

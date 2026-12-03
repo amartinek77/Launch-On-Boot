@@ -6,7 +6,7 @@
 
 **Launch-On-Boot** is a free Android TV utility that can automatically open a selected installed application when the device boots. It is useful for TV boxes, media players, kiosk-style installations, and digital signage, where you want an app to open after startup instead of choosing it from the home screen.
 
-This repository is Aleš Martinek's public fork (`amartinek77/Launch-On-Boot`). The current app version is **1.4.4** (`versionCode` 145). The APK is not published as a GitHub Release yet; there is no release download link here.
+This repository is Aleš Martinek's public fork (`amartinek77/Launch-On-Boot`). The current app version is **1.4.5** (`versionCode` 146). The APK is not published as a GitHub Release yet; there is no release download link here.
 
 ![Launch on Boot](promo/banner2.png)
 
@@ -22,9 +22,10 @@ This repository is a fork of [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-
 - **Android 14 / Google TV (API 34) fixes:** a persistent special-use foreground service (the upstream `shortService` type is limited to about three minutes), correct `exported` flags, dynamic registration of wake/screensaver broadcasts, and more reliable background activity launches when `SYSTEM_ALERT_WINDOW` is granted.
 - **Internet check before launch (version 1.4.2):** optional wait for a *validated* internet connection (`NET_CAPABILITY_VALIDATED`) before starting the selected app. Configurable timeout (default 60 s, left/right on the D-pad in steps of 5 s); action when the check fails — launch anyway (default), launch nothing, or retry every X seconds up to N times and then launch or not launch; optional start delay after the network is OK; optional short on-screen Toast about the result. Uses only the `ACCESS_NETWORK_STATE` permission (no `INTERNET` permission).
 - Hardcoded layout labels were moved into string resources.
-- Current version: **1.4.4** (`versionCode` 145). No GitHub Release is published from this fork yet.
+- Current version: **1.4.5** (`versionCode` 146). No GitHub Release is published from this fork yet.
 - **1.4.3 — TV remote focus:** buttons and settings rows use a high-contrast focused state (bright background and a thick border) so the selected control is obvious on a D-pad.
 - **1.4.4:** focus no longer scales (which clipped text at the screen edge). Numeric values (timeout, retry delay, retry count, start delay) are edited with the D-pad: left decreases, right increases (hold to repeat); up/down moves between **OK** and **Cancel**. There are no presets.
+- **1.4.5:** the credit text under the banner now describes this fork (derived from Interactive TV Lab via d-p4d-67, modified by Jubilant.cz) instead of attributing the app solely to Interactive TV Lab.
 
 ## Features
 
@@ -43,7 +44,7 @@ These commands assume a connected Android TV / Google TV device with USB or netw
 1. Install or upgrade without removing existing settings:
 
    ```bash
-   adb install -r Launch-On-Boot-1.4.4-amartinek77-release.apk
+   adb install -r Launch-On-Boot-1.4.5-amartinek77-release.apk
    ```
 
 2. Grant the “Display over other apps” permission. Many TV devices have no settings screen for this:
@@ -62,7 +63,7 @@ These commands assume a connected Android TV / Google TV device with USB or netw
 
 5. Restart the device and confirm that the selected app starts.
 
-Build parameters: `minSdk 21`, `targetSdk 34`, version `1.4.4` (`versionCode` 145). These SDK values do not imply that all phones, TV boxes, or Google TV devices are supported.
+Build parameters: `minSdk 21`, `targetSdk 34`, version `1.4.5` (`versionCode` 146). These SDK values do not imply that all phones, TV boxes, or Google TV devices are supported.
 
 ### Uninstall
 
