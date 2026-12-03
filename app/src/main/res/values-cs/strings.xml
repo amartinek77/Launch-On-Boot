@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Spustit po startu</string>
+    <string name="credits">Tato aplikace umožní po zapnutí nebo restartu zařízení automaticky spustit vybranou aplikaci.\n\nVytvořila Interactive TV Lab.\nZdrojový kód je otevřený na GitHubu.</string>
+    <string name="null_intent">Nelze najít aktivitu ke spuštění</string>
+    <string name="onboarding_title_welcome">Vítejte v „Launch on Boot“</string>
+    <string name="onboarding_description_welcome">Tento krátký návod vám pomůže začít.</string>
+    <string name="onboarding_title_what">Jak to funguje</string>
+    <string name="onboarding_description_what">Po zapnutí zařízení můžete zůstat na ploše, nebo hned otevřít vybranou aplikaci.</string>
+    <string name="onboarding_title_tv">Živé vysílání</string>
+    <string name="onboarding_description_tv">Lze nastavit spuštění libovolné aplikace, včetně okamžitého přehrávání živé televize.</string>
+    <string name="onboarding_title_try">Vyzkoušejte to!</string>
+    <string name="onboarding_description_try">Začít je snadné. Funkci můžete kdykoli vypnout.</string>
+    <string name="notification_text">Čekám na události</string>
+    <string name="switch_wakeup">Spustit po probuzení zařízení?</string>
+    <string name="switch_prefer_lb">Preferovat televizní (Leanback) aktivitu aplikace?</string>
+    <string name="switch_enable">Zapnuto</string>
+    <string name="switch_live_channels">Po startu spustit TV aplikaci / živé kanály?</string>
+    <string name="button_select_app">Vybrat aplikaci</string>
+    <string name="button_test">Vyzkoušet</string>
+    <string name="switch_show_all">Zobrazit všechny aplikace</string>
+    <string name="switch_mute">Ztlumit zvuk zařízení?</string>
+</resources>

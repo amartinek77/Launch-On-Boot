@@ -1,74 +1,62 @@
-# Launch-On-Boot — автозапуск приложений на Android TV
+# Launch-On-Boot — autostart aplikací na Android TV
 
-[Русский](#русский) · [English](README.en.md) · [FAQ / Частые вопросы](FAQ.md) · [Скачать APK](https://github.com/d-p4d-67/Launch-On-Boot/releases/latest)
+[Česky](#česky) · [English](README.en.md) · [Русский](#русский) · [FAQ](FAQ.md)
 
-![Launch-On-Boot: русский интерфейс](promo/banner_RU.png)
+**Launch-On-Boot** je bezplatná utilita pro Android TV, která po zapnutí nebo restartu zařízení automaticky spustí vybranou nainstalovanou aplikaci. Hodí se pro TV boxy, mediální přehrávače, informační obrazovky nebo režim kiosku, kdy má naskočit aplikace místo plochy.
 
-## Русский
+## Origin / původ forku
 
-**Launch-On-Boot** — бесплатная утилита для Android TV, которая автоматически запускает выбранное установленное приложение после включения или перезагрузки устройства. Подходит для сценариев с ТВ-приставкой, медиаплеером, информационным экраном или киоском, когда нужно открывать приложение вместо домашнего экрана.
+ITVlab/Launch-On-Boot -> d-p4d-67/Launch-On-Boot -> amartinek77/Launch-On-Boot (this fork)
 
-**Это русскоязычный форк**, а не оригинальный проект: в версии `1.4.0-ru.2` добавлен русский перевод и убран экран первоначального знакомства (онбординг). Основные настройки совместимости исходного проекта сохранены.
+Tento repozitář je fork [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/Launch-On-Boot) (ruská varianta, licence MIT, `targetSdk 34`), který vychází z [jeff2900/Launch-On-Boot](https://github.com/jeff2900/Launch-On-Boot) a původního [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot). Soubor [LICENSE](LICENSE) (MIT) je zachován. Poděkování patří autorům původních verzí.
 
-### Возможности
+## Česky
 
-- Автозапуск выбранного приложения после загрузки Android TV.
-- Запуск при выходе устройства из спящего режима (если поддерживается устройством).
-- Выбор приложений с TV-интерфейсом Leanback; возможность показать все установленные приложения.
-- Запуск приложения «Телеканалы» / Live Channels.
-- Отключение звука при запуске.
-- Проверка выбранного приложения кнопкой «Проверить».
-- Русскоязычный интерфейс без онбординга.
+### Změny v tomto forku
 
-> Поведение автозапуска зависит от версии Android TV, прошивки и ограничений фонового запуска на конкретном устройстве. Не гарантируется работа на любой модели, включая устройства Google TV.
+- Výchozí jazyk rozhraní je angličtina (`res/values/strings.xml`). Ruština zůstává v `res/values-ru/`. Přibyl český překlad v `res/values-cs/`.
+- Úpravy pro Android 14 / Google TV (API 34): trvalá popřední služba typu `specialUse` (upstream typ `shortService` končí asi po třech minutách), správné příznaky `exported`, dynamická registrace broadcastů pro probuzení a spořič, spolehlivější spuštění cílové aplikace na pozadí po udělení `SYSTEM_ALERT_WINDOW`.
+- Pevně zadané popisky v layoutech jsou přesunuté do řetězců.
+- Release na GitHubu z tohoto forku zatím nevychází.
 
-### Скачать и установить
+> Chování autostartu závisí na verzi Android TV, firmwaru a omezeních spouštění z pozadí. Na Google TV / Android 14 je potřeba oprávnění „Zobrazit přes jiné aplikace“ (`SYSTEM_ALERT_WINDOW`) — typicky přes ADB `appops`.
 
-**[Скачать последнюю опубликованную версию APK (GitHub Releases)](https://github.com/d-p4d-67/Launch-On-Boot/releases/latest)**
+### Možnosti
 
-Текущий опубликованный релиз на момент обновления документации: **v1.4.0-ru.2**.
+- Autostart vybrané aplikace po startu Android TV.
+- Volitelný start po probuzení zařízení (pokud to firmware dovolí).
+- Výběr aplikací s televizním rozhraním Leanback.
+- Spuštění aplikace „Živé kanály“ / Live Channels.
+- Tlačítko pro vyzkoušení vybrané aplikace.
+- Rozhraní v angličtině, češtině a ruštině.
 
-[Прямая ссылка на APK v1.4.0-ru.2](https://github.com/d-p4d-67/Launch-On-Boot/releases/download/v1.4.0-ru.2/Launch.on.Boot.1.4.0-ru.2.apk)
+### Instalace a nastavení
 
-1. Скачайте APK из раздела Releases и установите его на Android TV. При установке вручную устройство может запросить разрешение на установку из выбранного источника.
-2. Откройте Launch-On-Boot.
-3. Включите автозапуск и нажмите **«Выбрать приложение»**.
-4. Выберите нужное приложение; при необходимости включите запуск при пробуждении и другие параметры.
-5. Нажмите **«Проверить»**, затем перезагрузите устройство и проверьте запуск.
+1. Nainstalujte APK na televizní zařízení. Při ruční instalaci může zařízení chtít povolení instalace z daného zdroje.
+2. Otevřete **Spustit po startu** (Launch on Boot).
+3. Povolte oprávnění „Zobrazit přes jiné aplikace“, pokud zařízení tu obrazovku nabízí (jinak ho udělte přes ADB).
+4. Zapněte autostart a vyberte aplikaci.
+5. Volitelně zapněte spouštění po probuzení.
+6. Stiskněte **Vyzkoušet**, poté zařízení restartujte a ověřte chování.
 
-Для разработчиков: в релизе указаны `minSdk 21` и `targetSdk 34`. Это параметры сборки, а не гарантия совместимости с любым Android-устройством.
+Parametry sestavení: `minSdk 21`, `targetSdk 34`, verze `1.4.1`.
 
-### Скриншоты
+### Časté otázky
 
-![Экран Launch-On-Boot 1](promo/LaunchOnBoot-1_RU.png)
-
-![Экран Launch-On-Boot 2](promo/LaunchOnBoot-2_RU.png)
-
-### Проверка APK
-
-Для файла релиза `v1.4.0-ru.2`:
-
-- SHA-256: `875898602479b9b537e7dd37588387b415fd6f58e0b23f7a996648fdc163fb81`
-- [Отчёт VirusTotal](https://www.virustotal.com/gui/file/875898602479b9b537e7dd37588387b415fd6f58e0b23f7a996648fdc163fb81)
-
-Сверьте контрольную сумму скачанного файла с указанной выше. Отчёт VirusTotal не является гарантией абсолютной безопасности.
-
-### Частые вопросы
-
-**Как автоматически запускать приложение при включении Android TV?** Установите Launch-On-Boot, выберите приложение, включите автозапуск и проверьте результат после перезагрузки.
-
-**Можно ли запускать приложение после выхода телевизора из сна?** В настройках предусмотрена такая возможность, но её работа зависит от устройства.
-
-**Работает ли на Google TV?** Некоторые устройства могут быть совместимы, однако универсальная поддержка Google TV не подтверждена. Проверьте на своей модели.
-
-**Почему приложение не запускается автоматически?** Производители могут ограничивать старт приложений после загрузки или пробуждения; проверьте настройки и ограничения устройства.
-
-Больше ответов на русском и английском — в [FAQ.md](FAQ.md).
-
-### Происхождение и лицензия
-
-Этот репозиторий является форком [jeff2900/Launch-On-Boot](https://github.com/jeff2900/Launch-On-Boot), который, в свою очередь, основан на [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot). В проекте присутствует [лицензия MIT](LICENSE). Благодарность авторам исходных версий.
+Další odpovědi anglicky a rusky jsou v [FAQ.md](FAQ.md).
 
 ---
 
-**English:** [Read the English documentation](README.en.md) — Android TV auto-start app, launch selected app on device boot or wake, Russian-language fork.
+## Русский
+
+**Launch-On-Boot** — бесплатная утилита для Android TV, которая автоматически запускает выбранное установленное приложение после включения или перезагрузки устройства.
+
+Исходный русскоязычный форк: [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/Launch-On-Boot). В этой версии сохранён русский перевод интерфейса (`res/values-ru/`), добавлены английский (по умолчанию) и чешский, а также правки для Android 14 / Google TV. Релиз на GitHub из этого форка пока не публикуется.
+
+Поведение автозапуска зависит от версии Android TV, прошивки и ограничений фонового запуска. На Android 14 необходимо разрешение `SYSTEM_ALERT_WINDOW` (его можно выдать через ADB `appops`).
+
+Больше ответов — в [FAQ.md](FAQ.md).
+
+## License
+
+[MIT](LICENSE). См. раздел Origin выше.

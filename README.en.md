@@ -1,57 +1,44 @@
-# Launch-On-Boot — Android TV app auto-start (Russian-language fork)
+# Launch-On-Boot — Android TV app auto-start
 
-[Русский README](README.md) · [FAQ](FAQ.md) · [Download APK](https://github.com/d-p4d-67/Launch-On-Boot/releases/latest)
+[Česky / English below](README.md) · [Русский README](README.md) · [FAQ](FAQ.md)
 
 **Launch-On-Boot** is a free Android TV utility that can automatically open a selected installed application when the device boots. It is useful for TV boxes, media players, kiosk-style installations, and digital signage setups where you want an app to open after startup instead of manually choosing it from the home screen.
 
-This repository is a **Russian-language fork** of [jeff2900/Launch-On-Boot](https://github.com/jeff2900/Launch-On-Boot), not the original release. The `v1.4.0-ru.2` release adds a Russian translation and removes the onboarding screens. The upstream project originates from [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot).
+## Origin
 
-![Russian-language interface banner](promo/banner_RU.png)
+ITVlab/Launch-On-Boot -> d-p4d-67/Launch-On-Boot -> amartinek77/Launch-On-Boot (this fork)
+
+This repository is a fork of [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/Launch-On-Boot) (the Russian-language variant, MIT, `targetSdk 34`), which itself is a fork of [jeff2900/Launch-On-Boot](https://github.com/jeff2900/Launch-On-Boot), based on the original [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot). The [MIT license](LICENSE) is unchanged. Credit belongs to the upstream contributors.
+
+## Changes in this fork
+
+- Default UI language is English (`res/values/strings.xml`). Russian is kept in `res/values-ru/`. A Czech translation was added in `res/values-cs/`.
+- Adjustments for Android 14 / Google TV (API 34), including a persistent special-use foreground service (the upstream `shortService` type is limited to about three minutes), correct exported flags, dynamic registration of wake/screensaver broadcasts, and more reliable background activity launches when `SYSTEM_ALERT_WINDOW` is granted.
+- Hardcoded layout labels were moved into string resources.
+- No GitHub Release is published from this fork yet.
+
+**Compatibility note:** Automatic background launching is affected by device firmware, Android version, vendor policies, and power management. On Google TV / Android 14, grant “Display over other apps” (`SYSTEM_ALERT_WINDOW`) — for example with ADB `appops` — or the target app may not start from the background.
 
 ## Features
 
 - Automatically launch a selected app after Android TV boot or restart.
 - Optional launch when the device wakes from sleep, subject to device restrictions.
-- Select TV/Leanback-compatible apps or display all installed apps.
+- Select TV/Leanback-compatible apps.
 - Support for launching the Live Channels / TV app.
-- Option to mute audio at startup.
 - Test the selected app from the interface.
-- Russian UI with onboarding removed in this fork.
-
-**Compatibility note:** Automatic background launching is affected by device firmware, Android version, vendor policies, and power management. The app is primarily intended for Android TV; **universal Google TV compatibility is not guaranteed**.
-
-## Download the APK
-
-**[Latest published release on GitHub](https://github.com/d-p4d-67/Launch-On-Boot/releases/latest)**
-
-Published release at the time of this documentation update: **v1.4.0-ru.2**.
-
-[Direct APK download — v1.4.0-ru.2](https://github.com/d-p4d-67/Launch-On-Boot/releases/download/v1.4.0-ru.2/Launch.on.Boot.1.4.0-ru.2.apk)
-
-For this release: `minSdk 21`, `targetSdk 34`. These Android SDK values do not imply that all Android phones, TV boxes, or Google TV devices are supported.
+- English, Czech, and Russian UI.
 
 ## How to automatically launch an app when Android TV starts
 
-1. Download the APK from [GitHub Releases](https://github.com/d-p4d-67/Launch-On-Boot/releases) and install it on your TV device. Sideloading may require allowing installations from the selected source.
-2. Open **Launch-On-Boot**.
-3. Enable automatic launch.
-4. Select the app you want to launch on boot.
-5. Optionally enable launch after wake-up or other settings.
-6. Use the test button, then restart your device to verify behavior.
+1. Install the APK on your TV device. Sideloading may require allowing installations from the selected source.
+2. Open **Launch on Boot**.
+3. Grant the “Display over other apps” permission if the device offers that screen (otherwise grant it over ADB).
+4. Enable automatic launch.
+5. Select the app you want to launch on boot.
+6. Optionally enable launch after wake-up.
+7. Use the test button, then restart your device to verify behavior.
 
-## Screenshots
-
-![App screenshot 1](promo/LaunchOnBoot-1_RU.png)
-
-![App screenshot 2](promo/LaunchOnBoot-2_RU.png)
-
-## APK integrity
-
-SHA-256 for **v1.4.0-ru.2**:
-
-`875898602479b9b537e7dd37588387b415fd6f58e0b23f7a996648fdc163fb81`
-
-[View VirusTotal report](https://www.virustotal.com/gui/file/875898602479b9b537e7dd37588387b415fd6f58e0b23f7a996648fdc163fb81). Check the hash of the downloaded APK; a scan is not an absolute security guarantee.
+Build parameters: `minSdk 21`, `targetSdk 34`, version `1.4.1`. These SDK values do not imply that all Android phones, TV boxes, or Google TV devices are supported.
 
 ## FAQ and troubleshooting
 
@@ -63,4 +50,4 @@ See [FAQ.md](FAQ.md) for English and Russian answers, including:
 
 ## License and credits
 
-This is a fork of [jeff2900/Launch-On-Boot](https://github.com/jeff2900/Launch-On-Boot), based on [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot). The repository includes an [MIT license](LICENSE). Credit belongs to the upstream contributors.
+[MIT license](LICENSE). See the Origin section above.

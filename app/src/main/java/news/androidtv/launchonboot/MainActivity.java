@@ -2,7 +2,6 @@ package news.androidtv.launchonboot;
 
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -195,7 +194,6 @@ public class MainActivity extends AppCompatActivity {
             Log.d(TAG, launcherApplications.toString());
             getAppNames(launcherApplications);
         }
-        registerReceiver(new BootReceiver(), new IntentFilter(Intent.ACTION_SCREEN_ON));
 
         if (mSettingsManager.getBoolean(SettingsManagerConstants.ON_WAKEUP)) {
             startForegroundService();
@@ -313,8 +311,14 @@ public class MainActivity extends AppCompatActivity {
 
     public void addOverlay() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !Settings.canDrawOverlays(this)) {
+            try {
                 Intent i = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()));
                 startActivityForResult(i, 4711);
+            } catch (Exception e) {
+                // Many Android TV / Google TV builds have no overlay-permission UI.
+                // The permission can still be granted with appops over ADB.
+                Log.w(TAG, "Overlay permission settings are not available on this device", e);
+            }
         }
     }
 }

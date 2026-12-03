@@ -1,8 +1,7 @@
 package news.androidtv.launchonboot;
 
-import static android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE;
+import static android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE;
 
-import android.annotation.SuppressLint;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -12,7 +11,6 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.pm.ServiceInfo;
 import android.graphics.BitmapFactory;
 import android.os.Build;
 import android.os.IBinder;
@@ -22,7 +20,7 @@ import androidx.annotation.Nullable;
 /**
  * Created by Nick on 5/11/2017.
  *
- * A foreground service that listens for Screensaver events and responds.
+ * A foreground service that listens for Screensaver and wake events and responds.
  */
 public class DreamListenerService extends Service {
     private static final String TAG = DreamListenerService.class.getSimpleName();
@@ -82,16 +80,23 @@ public class DreamListenerService extends Service {
         }
 
         if (Build.VERSION.SDK_INT >= 34) {
-            startForeground(ONGOING_NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_SHORT_SERVICE);
-        }else {
+            startForeground(ONGOING_NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
+        } else {
             startForeground(ONGOING_NOTIFICATION_ID, notification);
-}
+        }
 
         Log.d(TAG, "Deploy notification");
 
-        // Register listeners.
-        IntentFilter filter = new IntentFilter(Intent.ACTION_DREAMING_STOPPED);
-        registerReceiver(dreamHandler, filter);
+        // Register listeners that cannot be declared in the manifest on modern Android.
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(Intent.ACTION_DREAMING_STOPPED);
+        filter.addAction(Intent.ACTION_SCREEN_ON);
+        filter.addAction(Intent.ACTION_USER_PRESENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(dreamHandler, filter, Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            registerReceiver(dreamHandler, filter);
+        }
     }
 
     @Override
