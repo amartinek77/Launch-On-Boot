@@ -2,6 +2,8 @@
 
 [Česky](#) · [English](README.md) · [FAQ](FAQ.cs.md)
 
+> Fork ruské varianty [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/Launch-On-Boot) (původně [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot)). Všechny zásluhy za aplikaci patří původním autorům; tento fork jen přidává překlady a úpravy pro Android 14.
+
 **Launch-On-Boot** je bezplatná utilita pro Android TV, která po zapnutí nebo restartu zařízení automaticky spustí vybranou nainstalovanou aplikaci. Hodí se pro TV boxy, mediální přehrávače, informační obrazovky nebo režim kiosku, kdy má naskočit aplikace místo plochy.
 
 ![Spustit po startu](screenshots/banner-cs.png)

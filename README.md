@@ -2,6 +2,8 @@
 
 [Česky](README.cs.md) · [English](#) · [FAQ](FAQ.md)
 
+> Fork of the Russian-language variant [d-p4d-67/Launch-On-Boot](https://github.com/d-p4d-67/Launch-On-Boot) (originally [ITVlab/Launch-On-Boot](https://github.com/ITVlab/Launch-On-Boot)). All credit for the app belongs to the original authors; this fork only adds translations and Android 14 fixes.
+
 **Launch-On-Boot** is a free Android TV utility that can automatically open a selected installed application when the device boots. It is useful for TV boxes, media players, kiosk-style installations, and digital signage, where you want an app to open after startup instead of choosing it from the home screen.
 
 ![Launch on Boot](promo/banner2.png)
